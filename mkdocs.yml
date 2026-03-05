@@ -1,0 +1,10 @@
+site_name: storefront-ui
+site_description: storefront
+
+nav:
+  - Home: index.md
+  - Components: components.md
+  - Deployment: deployment.md
+
+plugins:
+  - techdocs-core
