@@ -5,43 +5,59 @@
 ```
 src/
 ├── main.tsx          # Application entry point
-├── App.tsx           # Root component with routing
-├── App.css           # Application styles
-├── index.css         # Global styles
-└── test/
-    ├── setup.ts      # Test configuration
-    └── App.test.tsx   # Component tests
+├── App.tsx           # Root component with routing, pages, and API logic
+├── App.css           # Dashboard theme styles
+└── index.css         # Global styles
 ```
 
-## App Component
+## Pages
 
-The root component sets up React Router and renders the home page.
+### Dashboard (`/`)
 
-### Props
+Displays an overview of the payment platform fetched from `/api/gateway/dashboard`:
 
-The `App` component does not accept any props. It serves as the root routing component.
+- **Stats grid** — Total payments, revenue, completed, and refunded counts
+- **Recent transactions table** — Last 5 payments with ID, order, amount, method, status, and date
 
-### Routes
+### Payments (`/payments`)
 
-| Path | Component | Description       |
-| ---- | --------- | ----------------- |
-| `/`  | `Home`    | Main landing page |
+Full payment management page using `/api/gateway/payments`:
+
+- **Payment list** — All payments with ID, order, customer, amount, method, status, date
+- **Create payment** — Generates a randomized test payment via POST
+- **Refund** — One-click refund button on completed payments
+
+### Services Health (`/health`)
+
+Service topology and health monitoring using `/api/gateway/services/health`:
+
+- **Topology view** — Visual diagram: storefront-ui → gateway-service → payment-service
+- **Live status** — UP/DOWN indicators for each service
+- **Raw health data** — JSON output from the health endpoint
+
+## Shared Components
+
+### Nav
+
+Navigation bar with brand logo and links to Dashboard, Payments, and Services pages. Highlights the active route.
 
 ## Styling
 
-The application uses CSS Modules with a card-based layout system.
-Global styles are defined in `index.css` and component-specific styles in `App.css`.
+The application uses a dashboard theme defined in `App.css`:
 
-### Design Tokens
+| Element | Description |
+|---|---|
+| `.nav` | Top navigation bar |
+| `.stats-grid` | 4-column grid of stat cards |
+| `.stat-card` | Individual stat with value and label |
+| `.table` | Striped data table |
+| `.badge` | Pill badge for payment methods |
+| `.status` | Color-coded status indicator (completed=green, refunded=amber) |
+| `.topology` | Service topology visualization |
+| `.btn` | Action buttons (primary, warn, small variants) |
 
-| Token         | Value                        | Usage             |
-| ------------- | ---------------------------- | ----------------- |
-| Primary Color | `#36baa2`                    | Links and accents |
-| Text Color    | `#213547`                    | Body text         |
-| Card Shadow   | `0 2px 8px rgba(0,0,0,0.08)` | Card elevation    |
+## Adding New Pages
 
-## Adding New Components
-
-1. Create a new file in `src/` (e.g., `src/MyComponent.tsx`)
-2. Add a route in `App.tsx` if it needs its own page
-3. Add tests in `src/test/`
+1. Create a new component function in `App.tsx`
+2. Add a `<Route>` in the `App` component
+3. Add a nav link in the `Nav` component
