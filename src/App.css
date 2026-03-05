@@ -1,77 +1,272 @@
-.container {
-  max-width: 960px;
-  margin: 0 auto;
+/* ── Navigation ─────────────────────────────── */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 56px;
+  background: #1a1a2e;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-.header {
-  text-align: center;
-  padding: 3rem 0;
-  border-bottom: 1px solid #e0e0e0;
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.nav-logo {
+  font-size: 1.4rem;
+  color: #36baa2;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.nav-link:hover { color: white; background: rgba(255,255,255,0.1); }
+.nav-link.active { color: white; background: #36baa2; }
+
+/* ── Layout ────────────────────────────────── */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.page { padding: 2rem 0; }
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.page-title {
+  font-size: 1.8rem;
+  color: #1a1a2e;
+  margin: 0 0 0.25rem;
+}
+
+.page-subtitle {
+  color: #888;
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* ── Stats Grid ────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
   margin-bottom: 2rem;
 }
 
-.header h1 {
-  font-size: 2.5rem;
-  color: #1a1a2e;
-  margin-bottom: 0.5rem;
-}
-
-.header p {
-  font-size: 1.1rem;
-  color: #666;
-}
-
-.main {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-
-.card {
+.stat-card {
   background: white;
   border-radius: 12px;
-  padding: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: box-shadow 0.2s ease;
+  padding: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  border-left: 4px solid #e0e0e0;
 }
 
-.card:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+.stat-card.accent { border-left-color: #36baa2; }
+.stat-card.warn { border-left-color: #e67e22; }
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1a1a2e;
 }
 
-.card h2 {
-  font-size: 1.3rem;
+.stat-label {
+  font-size: 0.85rem;
+  color: #888;
+  margin-top: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Section ───────────────────────────────── */
+.section {
+  margin-bottom: 2rem;
+}
+
+.section h2 {
+  font-size: 1.2rem;
   color: #1a1a2e;
   margin-bottom: 1rem;
 }
 
-.card p {
-  color: #555;
-  line-height: 1.7;
+/* ── Table ─────────────────────────────────── */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
 
-.card code {
-  background: #f0f0f0;
-  padding: 0.2em 0.4em;
+.table th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  background: #f5f5f5;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #888;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.table td {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #f0f0f0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.table tbody tr:hover { background: #fafafa; }
+
+/* ── Badges & Status ───────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
   border-radius: 4px;
-  font-size: 0.9em;
-}
-
-.card ul {
-  list-style: none;
-  padding: 0;
-}
-
-.card ul li {
-  padding: 0.5rem 0;
-}
-
-.card ul li a {
-  color: #36baa2;
-  text-decoration: none;
+  background: #eef;
+  color: #446;
+  font-size: 0.8rem;
   font-weight: 500;
 }
 
-.card ul li a:hover {
-  text-decoration: underline;
+.status {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-completed { background: #e6f9f1; color: #1a7f5a; }
+.status-refunded  { background: #fff3e6; color: #c66a00; }
+.status-UP        { background: #e6f9f1; color: #1a7f5a; }
+.status-DOWN      { background: #fee; color: #c00; }
+.status-UNKNOWN   { background: #f5f5f5; color: #888; }
+
+/* ── Buttons ───────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #36baa2;
+  color: white;
+}
+.btn-primary:hover:not(:disabled) { background: #2fa68f; }
+
+.btn-small {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.btn-warn {
+  background: #fff3e6;
+  color: #c66a00;
+}
+.btn-warn:hover:not(:disabled) { background: #ffe8cc; }
+
+/* ── Topology / Service Health ─────────────── */
+.topology {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  margin-bottom: 2rem;
+  overflow-x: auto;
+}
+
+.topo-node {
+  flex: 1;
+  min-width: 180px;
+  padding: 1.25rem;
+  border-radius: 10px;
+  border: 2px solid #e0e0e0;
+  text-align: center;
+}
+
+.topo-ui  { border-color: #36baa2; background: #f0fdfb; }
+.topo-gw  { border-color: #5b7cfa; background: #f0f3ff; }
+.topo-pay { border-color: #e67e22; background: #fff8f0; }
+.topo-down { opacity: 0.5; border-style: dashed; }
+
+.topo-name { font-weight: 700; font-size: 1rem; color: #1a1a2e; }
+.topo-port { font-size: 0.85rem; color: #888; margin: 0.25rem 0; }
+.topo-role { font-size: 0.8rem; color: #666; margin-bottom: 0.5rem; }
+
+.topo-arrow {
+  font-size: 0.8rem;
+  color: #aaa;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Utilities ─────────────────────────────── */
+.loading {
+  text-align: center;
+  padding: 4rem 0;
+  color: #888;
+  font-size: 1.1rem;
+}
+
+.error-banner {
+  background: #fee;
+  color: #c00;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  margin: 2rem 0;
+  font-size: 0.95rem;
+}
+
+.code-block {
+  background: #1a1a2e;
+  color: #a5d6ff;
+  padding: 1.25rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.5;
 }
